@@ -3,7 +3,7 @@
 
 ### Basic Info:
 
-* **Jam**: [Trijam-379](https://itch.io/jam/trijam-379) Complete later
+* **Jam**: Complete later
 * **Language**: GdScript
 * **Engine**: Godot
 * **Time**: ~3 weeks
@@ -17,7 +17,7 @@ There are three different levels.
 Throw thw bomb to lose points!
 
 ### Possible Updates
-_All updates would be done in other repos_
+_All updates would be done in an independent repository_
 
 1. Fix extra point collition errors
 2. Add *2 and *3 people
