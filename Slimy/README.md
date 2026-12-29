@@ -15,7 +15,7 @@ Complete a tic-tac-toe while scaping from a (friendly) slime monster!
 Click to fire, kill to place a piece into the map. Win the tic-tac-toe to win. Get killed by moster of touch it to lose!
 
 ### Possible Updates
-_All updates would be done in other repos_
+_All updates would be done in an independent repository_
 
 1. More enemy types
 2. When player dies, enemy puts a piece of its own
