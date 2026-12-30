@@ -1,0 +1,143 @@
+[gd_scene load_steps=17 format=3 uid="uid://vyl0h2ulr615"]
+
+[ext_resource type="Script" uid="uid://csdl3bsv5a58c" path="res://SCRIPTS/main_menu.gd" id="1_xfrmw"]
+[ext_resource type="Theme" uid="uid://nf3nragvjlkl" path="res://ASSETS/Styles/main_menu.tres" id="2_273u5"]
+[ext_resource type="StyleBox" uid="uid://skrv5moad7mx" path="res://ASSETS/Styles/button.tres" id="3_1hj21"]
+[ext_resource type="StyleBox" uid="uid://tpdjpvfn0pu7" path="res://ASSETS/Styles/button_hover.tres" id="4_68vjf"]
+[ext_resource type="AudioStream" uid="uid://bhmfgv0r3f8w6" path="res://ASSETS/Audio/2. Venus.ogg" id="5_c2nvk"]
+[ext_resource type="Texture2D" uid="uid://bqdwpmhhaip3u" path="res://ASSETS/Images/title.png" id="6_cek1n"]
+[ext_resource type="Texture2D" uid="uid://cf8w2ljjy0vvd" path="res://ASSETS/Images/Dungeon/Sprites/skeleton.png" id="7_jscgf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7tti"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8es0"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaofc"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(256, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjyj1"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(288, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghdg6"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(320, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wfe2"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(352, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5jw3"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(384, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avrdf"]
+atlas = ExtResource("7_jscgf")
+region = Rect2(416, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gb6oj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7tti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8es0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaofc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjyj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghdg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wfe2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5jw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avrdf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="main menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xfrmw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.0
+offset_top = -115.0
+offset_right = -476.99997
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(6, 6)
+
+[node name="play" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_273u5")
+theme_override_styles/normal = ExtResource("3_1hj21")
+theme_override_styles/hover = ExtResource("4_68vjf")
+text = "Play"
+
+[node name="options" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_273u5")
+theme_override_styles/normal = ExtResource("3_1hj21")
+theme_override_styles/hover = ExtResource("4_68vjf")
+text = "  Options  "
+
+[node name="quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_273u5")
+theme_override_styles/normal = ExtResource("3_1hj21")
+theme_override_styles/hover = ExtResource("4_68vjf")
+text = "Quit"
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_c2nvk")
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(424, 236)
+scale = Vector2(8.88, 8.88)
+texture = ExtResource("6_cek1n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(850, 429)
+scale = Vector2(12.120001, 12.120001)
+sprite_frames = SubResource("SpriteFrames_gb6oj")
+animation = &"idle"
+autoplay = "idle"
+
+[connection signal="mouse_entered" from="VBoxContainer/play" to="." method="_on_play_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/play" to="." method="_on_play_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/options" to="." method="_on_options_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/options" to="." method="_on_options_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/options" to="." method="_on_options_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/quit" to="." method="_on_quit_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/quit" to="." method="_on_quit_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://boepaj1t3cpd1"]
+
+[ext_resource type="Theme" uid="uid://nf3nragvjlkl" path="res://ASSETS/Styles/main_menu.tres" id="1_axsoj"]
+[ext_resource type="Script" uid="uid://bn0wcodd80u24" path="res://SCRIPTS/music_info.gd" id="1_pj7jw"]
+[ext_resource type="StyleBox" uid="uid://skrv5moad7mx" path="res://ASSETS/Styles/button.tres" id="3_hkfbq"]
+[ext_resource type="StyleBox" uid="uid://tpdjpvfn0pu7" path="res://ASSETS/Styles/button_hover.tres" id="4_40oyk"]
+
+[node name="music info" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pj7jw")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 171.0
+offset_right = 438.0
+offset_bottom = 248.0
+scale = Vector2(2.8000002, 2.8000002)
+theme = ExtResource("1_axsoj")
+text = "Overworld: Mars (Gustav Holst). Played by the U.S. Air Force.
+
+Aether: Jupiter (Gustav Holst). Played by the U.S. Air Force.
+
+Main menu: Venus (Gustav Holst). Played by the U.S. Air Force.
+
+Composition and recordings are registered on the public domain. "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(2.96, 2.96)
+theme = ExtResource("1_axsoj")
+theme_override_styles/normal = ExtResource("3_hkfbq")
+theme_override_styles/hover = ExtResource("4_40oyk")
+text = "  Back  "
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
