@@ -27,5 +27,5 @@ _All updates would be done in an independent repository_
 
 ### Note
 
-I really think I could do better with more time, so I will create a new repository and update the game to an independent game: Fragile Bones v2.
+I really think I could do better with more time, so I will create a new repository and update the game to an independent game: Fragile Bones v2. (I already made a small update a little before the jam period ended).
 [I created it HERE](https://github.com/Pacsfury/fragilebones)
