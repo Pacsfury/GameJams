@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://uo48k4w3mukt"]
+
+[ext_resource type="PackedScene" uid="uid://dp7bqypjnw2of" path="res://SCENES/player.tscn" id="1_w4tjv"]
+[ext_resource type="PackedScene" uid="uid://dbbccc4imdfaj" path="res://SCENES/map_manager.tscn" id="2_l2rif"]
+[ext_resource type="Script" uid="uid://b3rnbmbvedock" path="res://SCRIPTS/camera_2d.gd" id="2_ltfqq"]
+[ext_resource type="PackedScene" uid="uid://desyaip5kp5n7" path="res://SCENES/spike_trap.tscn" id="3_l2rif"]
+[ext_resource type="PackedScene" uid="uid://iob6xb17pxwg" path="res://SCENES/music.tscn" id="4_rmssh"]
+[ext_resource type="PackedScene" uid="uid://t0imhshrw7yw" path="res://SCENES/barrel_tp.tscn" id="5_5m27e"]
+[ext_resource type="PackedScene" uid="uid://ce2jv73j21ei5" path="res://SCENES/enemy.tscn" id="7_ggca4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ltfqq"]
+
+[node name="Game" type="Node2D" unique_id=850897308]
+
+[node name="Player" parent="." unique_id=2083835152 groups=["player"] instance=ExtResource("1_w4tjv")]
+unique_name_in_owner = true
+position = Vector2(-497, -73)
+
+[node name="CollisionShape2D" parent="Player" index="0"]
+position = Vector2(586, 178)
+
+[node name="Camera2D" parent="Player" index="1"]
+position = Vector2(585, 175)
+script = ExtResource("2_ltfqq")
+noise = SubResource("FastNoiseLite_ltfqq")
+
+[node name="AnimatedSprite2D" parent="Player" index="2"]
+position = Vector2(588, 179)
+animation = &"idle"
+
+[node name="mapManager" parent="." unique_id=92070889 instance=ExtResource("2_l2rif")]
+unique_name_in_owner = true
+
+[node name="Music" parent="." unique_id=28168783 instance=ExtResource("4_rmssh")]
+
+[node name="barrels" type="Node" parent="." unique_id=802101308]
+
+[node name="barrel_tp" parent="barrels" unique_id=4109620 instance=ExtResource("5_5m27e")]
+position = Vector2(1119, 192)
+
+[node name="barrel_tp2" parent="barrels" unique_id=574390153 instance=ExtResource("5_5m27e")]
+visible = false
+position = Vector2(1325, 96)
+
+[node name="spikes" type="Node" parent="." unique_id=177864661]
+
+[node name="spike_trap" parent="spikes" unique_id=1134186194 instance=ExtResource("3_l2rif")]
+position = Vector2(272, 192)
+
+[node name="spike_trap2" parent="spikes" unique_id=71064608 instance=ExtResource("3_l2rif")]
+position = Vector2(2057, 335)
+
+[node name="spike_trap3" parent="spikes" unique_id=1590778610 instance=ExtResource("3_l2rif")]
+position = Vector2(2130, 335)
+
+[node name="Node" type="Node" parent="." unique_id=2121164803]
+
+[node name="Enemy" parent="Node" unique_id=1006727622 instance=ExtResource("7_ggca4")]
+position = Vector2(773.99994, 112.99999)
+
+[editable path="Player"]
+[editable path="Music"]

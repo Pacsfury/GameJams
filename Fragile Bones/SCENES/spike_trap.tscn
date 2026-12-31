@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3 uid="uid://desyaip5kp5n7"]
+
+[ext_resource type="Script" uid="uid://cemygepo15nsh" path="res://SCRIPTS/spike_trap.gd" id="1_77jah"]
+[ext_resource type="Texture2D" uid="uid://do8md27fcuiyb" path="res://ASSETS/Images/traps/spikes_retract.png" id="2_it68e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otami"]
+atlas = ExtResource("2_it68e")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ytx0"]
+atlas = ExtResource("2_it68e")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn7m2"]
+atlas = ExtResource("2_it68e")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc6up"]
+atlas = ExtResource("2_it68e")
+region = Rect2(57, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7bgx"]
+atlas = ExtResource("2_it68e")
+region = Rect2(76, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd5fp"]
+atlas = ExtResource("2_it68e")
+region = Rect2(95, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p486p"]
+atlas = ExtResource("2_it68e")
+region = Rect2(114, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7hnr"]
+atlas = ExtResource("2_it68e")
+region = Rect2(133, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fuyaw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otami")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ytx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn7m2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc6up")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7bgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd5fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p486p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7hnr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swovp"]
+size = Vector2(18, 16)
+
+[node name="spike_trap" type="Node2D"]
+scale = Vector2(4, 4)
+script = ExtResource("1_77jah")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fuyaw")
+autoplay = "default"
+frame_progress = 0.27343267
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_swovp")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

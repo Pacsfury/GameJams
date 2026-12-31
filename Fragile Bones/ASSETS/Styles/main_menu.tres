@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://nf3nragvjlkl"]
+
+[ext_resource type="FontFile" uid="uid://dxn6ubfeghtyf" path="res://ASSETS/Fonts/ByteBounce.ttf" id="1_kv1oy"]
+
+[resource]
+default_font = ExtResource("1_kv1oy")

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dqwlcu64mniqc"]
+
+[ext_resource type="Theme" uid="uid://nf3nragvjlkl" path="res://ASSETS/Styles/main_menu.tres" id="1_sgvvq"]
+[ext_resource type="Script" uid="uid://bm6wffvgwed0b" path="res://SCRIPTS/options.gd" id="1_xworb"]
+[ext_resource type="StyleBox" uid="uid://skrv5moad7mx" path="res://ASSETS/Styles/button.tres" id="2_xworb"]
+[ext_resource type="StyleBox" uid="uid://tpdjpvfn0pu7" path="res://ASSETS/Styles/button_hover.tres" id="3_1b6mt"]
+
+[node name="options" type="Control" unique_id=574343021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xworb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1848810000]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 191.0
+offset_right = 478.0
+offset_bottom = 238.0
+scale = Vector2(3, 3)
+alignment = 1
+
+[node name="music_info" type="Button" parent="VBoxContainer" unique_id=322733761]
+layout_mode = 2
+theme = ExtResource("1_sgvvq")
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_styles/normal = ExtResource("2_xworb")
+theme_override_styles/hover = ExtResource("3_1b6mt")
+text = "Assets info  "
+
+[node name="show_music" type="CheckButton" parent="VBoxContainer" unique_id=162416148]
+layout_mode = 2
+theme = ExtResource("1_sgvvq")
+theme_override_styles/normal = ExtResource("2_xworb")
+theme_override_styles/pressed = ExtResource("2_xworb")
+theme_override_styles/hover = ExtResource("3_1b6mt")
+theme_override_styles/hover_mirrored = ExtResource("3_1b6mt")
+theme_override_styles/hover_pressed = ExtResource("3_1b6mt")
+text = "Show music info while playing"
+
+[node name="Button" type="Button" parent="." unique_id=1244403474]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(2.96, 2.96)
+theme = ExtResource("1_sgvvq")
+theme_override_styles/normal = ExtResource("2_xworb")
+theme_override_styles/hover = ExtResource("3_1b6mt")
+text = "  Back  "
+
+[connection signal="pressed" from="VBoxContainer/music_info" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/show_music" to="." method="_on_show_music_pressed"]
+[connection signal="toggled" from="VBoxContainer/show_music" to="." method="_on_show_music_toggled"]
+[connection signal="pressed" from="Button" to="." method="_on_back_pressed"]
